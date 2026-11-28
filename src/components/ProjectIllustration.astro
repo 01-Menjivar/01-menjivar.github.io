@@ -1,0 +1,341 @@
+---
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+---
+
+<div class={`proj-art proj-art--${id}`} aria-hidden="true">
+  {id === 'memory-pokemon' && (
+    <svg viewBox="0 0 420 148" fill="none" xmlns="http://www.w3.org/2000/svg" class="proj-svg">
+      <defs>
+        <pattern id="grid-mem" width="16" height="16" patternUnits="userSpaceOnUse">
+          <path d="M 16 0 L 0 0 0 16" fill="none" stroke="var(--ink)" stroke-width="0.7" stroke-opacity="0.14" />
+        </pattern>
+      </defs>
+      <rect width="420" height="148" fill="url(#grid-mem)" />
+
+      <!-- Connector rail from game board to Pokéball emblem -->
+      <path d="M248 74 H286" stroke="var(--ink)" stroke-width="2.4" stroke-dasharray="5 4" stroke-linecap="round" />
+      <circle cx="267" cy="74" r="4" fill="var(--pastel-sage)" stroke="var(--ink)" stroke-width="2" />
+
+      <!-- Memory Board HUD Window (Left) -->
+      <g class="proj-board">
+        <rect x="26" y="20" width="218" height="108" fill="var(--shadow-ink)" transform="translate(4 4)" />
+        <rect x="26" y="20" width="218" height="108" fill="var(--bg-card)" stroke="var(--ink)" stroke-width="2.5" />
+        <!-- Dark HUD bar -->
+        <rect x="26" y="20" width="218" height="20" fill="var(--term-bg)" stroke="var(--ink)" stroke-width="2.5" />
+        <circle cx="38" cy="30" r="3" fill="var(--accent-clay)" stroke="var(--bg-card)" stroke-width="1" />
+        <circle cx="49" cy="30" r="2.6" fill="var(--pastel-butter)" />
+        <circle cx="59" cy="30" r="2.6" fill="var(--pastel-sage)" />
+        <!-- Live Score Pill -->
+        <rect x="178" y="25" width="56" height="10" fill="var(--pastel-sage)" stroke="var(--ink)" stroke-width="1.4" />
+        <line x1="185" y1="30" x2="226" y2="30" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" />
+
+        <!-- Row 1, Col 1: Matched Card A (Electric) -->
+        <rect x="38" y="48" width="58" height="32" fill="var(--pastel-butter)" stroke="var(--ink)" stroke-width="2" />
+        <path d="M69 54 L61 65 H67 L65 74 L73 63 H67 Z" fill="var(--bg-card)" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round" />
+
+        <!-- Row 1, Col 2: Face-Down Card (Indigo Pokéball back) -->
+        <rect x="106" y="48" width="58" height="32" fill="var(--accent-indigo)" stroke="var(--ink)" stroke-width="2" />
+        <line x1="106" y1="64" x2="164" y2="64" stroke="var(--ink)" stroke-width="2" />
+        <circle cx="135" cy="64" r="5" fill="var(--bg-card)" stroke="var(--ink)" stroke-width="1.8" />
+
+        <!-- Row 1, Col 3: Flipped Card (Water) -->
+        <rect x="174" y="48" width="58" height="32" fill="var(--pastel-sky)" stroke="var(--ink)" stroke-width="2" />
+        <path d="M203 54 C203 54 196 63 196 67.5 C196 71.4 199.1 74 203 74 C206.9 74 210 71.4 210 67.5 C210 63 203 54 203 54 Z" fill="var(--bg-card)" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round" />
+
+        <!-- Row 2, Col 1: Face-Down Card (Indigo Pokéball back) -->
+        <rect x="38" y="88" width="58" height="32" fill="var(--accent-indigo)" stroke="var(--ink)" stroke-width="2" />
+        <line x1="38" y1="104" x2="96" y2="104" stroke="var(--ink)" stroke-width="2" />
+        <circle cx="67" cy="104" r="5" fill="var(--bg-card)" stroke="var(--ink)" stroke-width="1.8" />
+
+        <!-- Row 2, Col 2: Matched Card B (Electric pair!) -->
+        <rect x="106" y="88" width="58" height="32" fill="var(--pastel-butter)" stroke="var(--ink)" stroke-width="2" />
+        <path d="M137 94 L129 105 H135 L133 114 L141 103 H135 Z" fill="var(--bg-card)" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round" />
+
+        <!-- Row 2, Col 3: Flipped Card (Grass/Leaf) -->
+        <rect x="174" y="88" width="58" height="32" fill="var(--pastel-sage)" stroke="var(--ink)" stroke-width="2" />
+        <path d="M196 111 C196 101 203 95 211 95 C211 103 205 111 196 111 Z" fill="var(--bg-card)" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round" />
+        <path d="M196 111 L206 101" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" />
+      </g>
+
+      <!-- Iconic Editorial Pokéball Emblem (Right) -->
+      <g class="proj-pokeball" transform="translate(286 24)">
+        <circle cx="50" cy="50" r="46" fill="var(--shadow-ink)" transform="translate(4 4)" />
+        <!-- Bottom white hemisphere -->
+        <circle cx="50" cy="50" r="46" fill="var(--bg-card)" stroke="var(--ink)" stroke-width="2.5" />
+        <!-- Top terracotta hemisphere -->
+        <path d="M4 50 A46 46 0 0 1 96 50 Z" fill="var(--accent-clay)" stroke="var(--ink)" stroke-width="2.5" />
+        <!-- Subtle highlight arc on top dome -->
+        <path d="M22 31 A32 32 0 0 1 44 19" stroke="var(--bg-card)" stroke-width="3" stroke-linecap="round" opacity="0.5" />
+        <!-- Obsidian center belt -->
+        <rect x="4" y="46" width="92" height="8" fill="var(--term-bg)" stroke="var(--ink)" stroke-width="1.5" />
+        <!-- Outer circle crisp stroke over belt ends -->
+        <circle cx="50" cy="50" r="46" stroke="var(--ink)" stroke-width="2.5" />
+        <!-- Center release button -->
+        <circle cx="50" cy="50" r="14" fill="var(--term-bg)" stroke="var(--ink)" stroke-width="2.2" />
+        <circle cx="50" cy="50" r="8.5" fill="var(--bg-card)" stroke="var(--ink)" stroke-width="2" />
+        <circle cx="50" cy="50" r="3.5" fill="var(--pastel-butter)" />
+        <!-- Orbiting match-verified badge -->
+        <circle cx="90" cy="16" r="11" fill="var(--pastel-sage)" stroke="var(--ink)" stroke-width="2.2" />
+        <path d="M86 16.2 L89 19.2 L95 13.2" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+    </svg>
+  )}
+
+  {id === 'bitbot-glitchlord' && (
+    <svg viewBox="0 0 420 148" fill="none" xmlns="http://www.w3.org/2000/svg" class="proj-svg">
+      <defs>
+        <pattern id="grid-bot" width="16" height="16" patternUnits="userSpaceOnUse">
+          <path d="M 16 0 L 0 0 0 16" fill="none" stroke="var(--ink)" stroke-width="0.7" stroke-opacity="0.13" />
+        </pattern>
+      </defs>
+      <rect width="420" height="148" fill="url(#grid-bot)" />
+
+      <!-- Mini HUD hearts top-left -->
+      <g transform="translate(22 18)">
+        <rect x="0" y="0" width="14" height="14" fill="var(--bg-card)" stroke="var(--ink)" stroke-width="2" />
+        <rect x="20" y="0" width="14" height="14" fill="var(--bg-card)" stroke="var(--ink)" stroke-width="2" />
+        <rect x="40" y="0" width="14" height="14" fill="var(--accent-clay)" stroke="var(--ink)" stroke-width="2" />
+      </g>
+
+      <!-- Floating Platform Tiles -->
+      <g>
+        <rect x="40" y="106" width="96" height="18" fill="var(--shadow-ink)" transform="translate(3 3)" />
+        <rect x="40" y="106" width="96" height="18" fill="var(--pastel-butter)" stroke="var(--ink)" stroke-width="2.5" />
+        <line x1="72" y1="106" x2="72" y2="124" stroke="var(--ink)" stroke-width="2" />
+        <line x1="104" y1="106" x2="104" y2="124" stroke="var(--ink)" stroke-width="2" />
+
+        <rect x="166" y="88" width="76" height="16" fill="var(--shadow-ink)" transform="translate(3 3)" />
+        <rect x="166" y="88" width="76" height="16" fill="var(--pastel-sage)" stroke="var(--ink)" stroke-width="2.5" />
+        <line x1="204" y1="88" x2="204" y2="104" stroke="var(--ink)" stroke-width="2" />
+      </g>
+
+      <!-- Bitbot Hero (mid-jump) -->
+      <g class="proj-bot">
+        <!-- Jump arc trail -->
+        <path d="M92 96 Q116 74 134 62" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round" />
+        <!-- Antenna -->
+        <line x1="146" y1="24" x2="146" y2="34" stroke="var(--ink)" stroke-width="2.5" />
+        <circle cx="146" cy="21" r="4" fill="var(--pastel-butter)" stroke="var(--ink)" stroke-width="2" />
+        <!-- Body -->
+        <rect x="124" y="34" width="44" height="38" rx="4" fill="var(--shadow-ink)" transform="translate(3 3)" />
+        <rect x="124" y="34" width="44" height="38" rx="4" fill="var(--pastel-sky)" stroke="var(--ink)" stroke-width="2.5" />
+        <!-- Visor -->
+        <rect x="131" y="42" width="30" height="16" rx="2" fill="var(--term-bg)" />
+        <rect x="137" y="47" width="6" height="6" fill="var(--term-sage)" />
+        <rect x="149" y="47" width="6" height="6" fill="var(--term-sage)" />
+        <!-- Feet -->
+        <rect x="130" y="72" width="10" height="8" fill="var(--bg-card)" stroke="var(--ink)" stroke-width="2" />
+        <rect x="152" y="72" width="10" height="8" fill="var(--bg-card)" stroke="var(--ink)" stroke-width="2" />
+      </g>
+
+      <!-- GlitchLord Boss (offset sliced cube) -->
+      <g class="proj-glitch">
+        <rect x="284" y="32" width="68" height="22" fill="var(--accent-indigo)" stroke="var(--ink)" stroke-width="2.5" />
+        <rect x="294" y="54" width="68" height="22" fill="var(--term-bg)" stroke="var(--ink)" stroke-width="2.5" />
+        <rect x="308" y="61" width="12" height="7" fill="var(--term-peach)" />
+        <rect x="334" y="61" width="12" height="7" fill="var(--term-peach)" />
+        <rect x="280" y="76" width="68" height="22" fill="var(--pastel-butter)" stroke="var(--ink)" stroke-width="2.5" />
+        <!-- Floating pixel shards -->
+        <rect x="262" y="48" width="10" height="10" fill="var(--bg-card)" stroke="var(--ink)" stroke-width="2" />
+        <rect x="366" y="40" width="12" height="12" fill="var(--pastel-sage)" stroke="var(--ink)" stroke-width="2" />
+        <rect x="362" y="88" width="9" height="9" fill="var(--bg-card)" stroke="var(--ink)" stroke-width="2" />
+      </g>
+    </svg>
+  )}
+
+  {id === 'notes-app-nextjs' && (
+    <svg viewBox="0 0 420 148" fill="none" xmlns="http://www.w3.org/2000/svg" class="proj-svg">
+      <defs>
+        <pattern id="dots-notes" width="12" height="12" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="1" fill="var(--ink)" fill-opacity="0.14" />
+        </pattern>
+      </defs>
+      <rect width="420" height="148" fill="url(#dots-notes)" />
+
+      <!-- Open Spiral Notebook -->
+      <g>
+        <rect x="76" y="20" width="234" height="110" fill="var(--shadow-ink)" transform="translate(5 5)" />
+        <rect x="76" y="20" width="117" height="110" fill="var(--bg-card)" stroke="var(--ink)" stroke-width="2.5" />
+        <rect x="193" y="20" width="117" height="110" fill="var(--bg-card)" stroke="var(--ink)" stroke-width="2.5" />
+
+        <!-- Spiral Rings -->
+        <g stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round">
+          <path d="M187 34 H199" />
+          <path d="M187 52 H199" />
+          <path d="M187 70 H199" />
+          <path d="M187 88 H199" />
+          <path d="M187 106 H199" />
+        </g>
+
+        <!-- Left Page: Markdown Heading & Checklist -->
+        <rect x="92" y="34" width="84" height="16" fill="var(--pastel-butter)" stroke="var(--ink)" stroke-width="2" />
+        <line x1="98" y1="42" x2="148" y2="42" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" />
+
+        <rect x="92" y="62" width="12" height="12" fill="var(--pastel-sage)" stroke="var(--ink)" stroke-width="2" />
+        <path d="M95 68 L97.5 70.5 L101.5 65.5" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <line x1="112" y1="68" x2="172" y2="68" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" />
+
+        <rect x="92" y="84" width="12" height="12" fill="var(--pastel-sage)" stroke="var(--ink)" stroke-width="2" />
+        <path d="M95 90 L97.5 92.5 L101.5 87.5" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <line x1="112" y1="90" x2="162" y2="90" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" />
+
+        <rect x="92" y="106" width="12" height="12" fill="var(--bg-card)" stroke="var(--ink)" stroke-width="2" />
+        <line x1="112" y1="112" x2="154" y2="112" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" opacity="0.55" />
+
+        <!-- Right Page: Code & Note Block -->
+        <rect x="210" y="34" width="84" height="44" fill="var(--accent-indigo)" stroke="var(--ink)" stroke-width="2" />
+        <line x1="220" y1="48" x2="274" y2="48" stroke="var(--bg-card)" stroke-width="2.2" stroke-linecap="round" />
+        <line x1="220" y1="60" x2="258" y2="60" stroke="var(--pastel-butter)" stroke-width="2.2" stroke-linecap="round" />
+        <line x1="210" y1="94" x2="286" y2="94" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" />
+        <line x1="210" y1="108" x2="266" y2="108" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" opacity="0.6" />
+      </g>
+
+      <!-- Chunky Drafting Pen -->
+      <g class="proj-pen" transform="translate(326 24) rotate(14)">
+        <rect x="0" y="0" width="16" height="82" rx="3" fill="var(--shadow-ink)" transform="translate(3 3)" />
+        <rect x="0" y="0" width="16" height="82" rx="3" fill="var(--accent-clay)" stroke="var(--ink)" stroke-width="2.4" />
+        <rect x="0" y="14" width="16" height="12" fill="var(--pastel-butter)" stroke="var(--ink)" stroke-width="2" />
+        <path d="M0 82 L8 100 L16 82 Z" fill="var(--bg-card)" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round" />
+        <path d="M6 94 L8 100 L10 94 Z" fill="var(--ink)" />
+      </g>
+    </svg>
+  )}
+
+  {id === 'blog-app-nextjs' && (
+    <svg viewBox="0 0 420 148" fill="none" xmlns="http://www.w3.org/2000/svg" class="proj-svg">
+      <defs>
+        <pattern id="grid-blog" width="16" height="16" patternUnits="userSpaceOnUse">
+          <path d="M 16 0 L 0 0 0 16" fill="none" stroke="var(--ink)" stroke-width="0.7" stroke-opacity="0.13" />
+        </pattern>
+      </defs>
+      <rect width="420" height="148" fill="url(#grid-blog)" />
+
+      <!-- Stacked Static Article Sheets -->
+      <g class="proj-sheet-back">
+        <rect x="74" y="34" width="146" height="92" fill="var(--accent-pine)" stroke="var(--ink)" stroke-width="2.5" />
+      </g>
+      <g class="proj-sheet-mid">
+        <rect x="90" y="26" width="146" height="92" fill="var(--pastel-butter)" stroke="var(--ink)" stroke-width="2.5" />
+      </g>
+      <g class="proj-sheet-front">
+        <rect x="106" y="18" width="146" height="92" fill="var(--shadow-ink)" transform="translate(4 4)" />
+        <rect x="106" y="18" width="146" height="92" fill="var(--bg-card)" stroke="var(--ink)" stroke-width="2.5" />
+        <rect x="118" y="30" width="76" height="14" fill="var(--pastel-lavender)" stroke="var(--ink)" stroke-width="2" />
+        <line x1="118" y1="56" x2="236" y2="56" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" />
+        <line x1="118" y1="68" x2="222" y2="68" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" />
+        <rect x="118" y="80" width="118" height="18" fill="var(--term-bg)" />
+        <line x1="126" y1="89" x2="178" y2="89" stroke="var(--term-sage)" stroke-width="2.5" stroke-linecap="round" />
+      </g>
+
+      <!-- Speed / Instant SSG Lightning Stamp -->
+      <g class="proj-bolt" transform="translate(284 30)">
+        <circle cx="40" cy="44" r="34" fill="var(--shadow-ink)" transform="translate(4 4)" />
+        <circle cx="40" cy="44" r="34" fill="var(--pastel-butter)" stroke="var(--ink)" stroke-width="2.5" />
+        <path d="M44 20 L25 48 H39 L35 68 L56 40 H42 Z" fill="var(--bg-card)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round" />
+      </g>
+    </svg>
+  )}
+</div>
+
+<style>
+  .proj-art {
+    width: 100%;
+    aspect-ratio: 420 / 148;
+    border-bottom: var(--border-width) solid var(--border-ink);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .proj-art--memory-pokemon {
+    background-color: var(--pastel-butter);
+  }
+
+  .proj-art--bitbot-glitchlord {
+    background-color: var(--pastel-peach);
+  }
+
+  .proj-art--notes-app-nextjs {
+    background-color: var(--pastel-lavender);
+  }
+
+  .proj-art--blog-app-nextjs {
+    background-color: var(--pastel-sky);
+  }
+
+  .proj-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .proj-board,
+  .proj-pokeball,
+  .proj-bot,
+  .proj-glitch,
+  .proj-pen,
+  .proj-sheet-front,
+  .proj-sheet-back,
+  .proj-bolt {
+    transition: transform 320ms var(--ease-out-expo);
+  }
+
+  .proj-art:hover .proj-board {
+    transform: translateY(-3px);
+  }
+
+  .proj-art:hover .proj-pokeball {
+    transform: translate(286px, 20px) rotate(-6deg);
+  }
+
+  .proj-art:hover .proj-bot {
+    transform: translate(4px, -5px);
+  }
+
+  .proj-art:hover .proj-glitch {
+    transform: translate(-3px, 2px);
+  }
+
+  .proj-art:hover .proj-pen {
+    transform: translate(322px, 20px) rotate(9deg);
+  }
+
+  .proj-art:hover .proj-sheet-front {
+    transform: translate(4px, -3px);
+  }
+
+  .proj-art:hover .proj-sheet-back {
+    transform: translate(-4px, 2px);
+  }
+
+  .proj-art:hover .proj-bolt {
+    transform: translate(284px, 26px) rotate(-6deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .proj-art:hover .proj-board,
+    .proj-art:hover .proj-bot,
+    .proj-art:hover .proj-glitch,
+    .proj-art:hover .proj-sheet-front,
+    .proj-art:hover .proj-sheet-back {
+      transform: none;
+    }
+
+    .proj-art:hover .proj-pokeball {
+      transform: translate(286px, 24px);
+    }
+
+    .proj-art:hover .proj-pen {
+      transform: translate(326px, 24px) rotate(14deg);
+    }
+
+    .proj-art:hover .proj-bolt {
+      transform: translate(284px, 30px);
+    }
+  }
+</style>

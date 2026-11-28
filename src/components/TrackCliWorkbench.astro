@@ -1,0 +1,700 @@
+---
+import { featuredProject } from '../data/projects';
+---
+
+<article class="workbench brutal-box tone-sage" aria-label="Proyecto destacado: TrackCLI">
+  <!-- Top physical bar -->
+  <div class="workbench-bar">
+    <div class="workbench-title-group">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span class="workbench-name mono">TrackCLI · Demo</span>
+    </div>
+  </div>
+
+  <!-- Brief explanation & command switcher -->
+  <div class="workbench-intro">
+    <div class="workbench-meta-row">
+      <h3 class="workbench-heading">{featuredProject.title}</h3>
+      <span class="brutal-tag">{featuredProject.kind} · {featuredProject.year}</span>
+    </div>
+    <p class="workbench-desc">
+      {featuredProject.description}
+    </p>
+
+    <div class="mode-tabs" role="tablist" aria-label="Modos de uso de TrackCLI">
+      <button
+        type="button"
+        role="tab"
+        aria-selected="true"
+        aria-controls="panel-menu"
+        id="tab-menu"
+        tabindex="0"
+        data-stage="menu"
+        class="stage-tab active mono"
+      >
+        1. Menú interactivo
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panel-song"
+        id="tab-song"
+        tabindex="-1"
+        data-stage="song"
+        class="stage-tab mono"
+      >
+        2. Por canción
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panel-url"
+        id="tab-url"
+        tabindex="-1"
+        data-stage="url"
+        class="stage-tab mono"
+      >
+        3. Por URL / álbum
+      </button>
+    </div>
+  </div>
+
+  <!-- Terminal Screen -->
+  <div class="terminal-window mono">
+    <span class="sr-only" id="term-copy-status" aria-live="polite"></span>
+    <div class="term-panels-stack">
+      <!-- Panel 1: Interactive Menu -->
+      <div id="panel-menu" role="tabpanel" aria-labelledby="tab-menu" class="term-panel active">
+        <div class="term-cmd">
+          <div class="term-cmd-code">
+            <span class="term-prompt">$</span>
+            <span class="term-input">trackcli<span class="term-cursor" aria-hidden="true"></span></span>
+          </div>
+        </div>
+        <div class="term-output">
+          <p class="term-line"><span class="term-tag-sage">❯</span> Buscar y descargar canción</p>
+          <p class="term-line"><span class="term-tag-butter">·</span> Descargar enlace o álbum (Spotify, Apple Music, YouTube)</p>
+          <p class="term-line"><span class="term-tag-lavender">·</span> Procesar lista (.txt) · Configuración · Diagnóstico</p>
+        </div>
+        <div class="term-inspector">
+          <div class="inspector-cell">
+            <span class="inspector-key">Navegación</span>
+            <span class="inspector-val">↑ / ↓ · Enter · Esc</span>
+          </div>
+          <div class="inspector-cell">
+            <span class="inspector-key">Pruébalo en</span>
+            <span class="inspector-val">Windows · macOS · Linux</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 2: By Song -->
+      <div id="panel-song" role="tabpanel" aria-labelledby="tab-song" class="term-panel" hidden aria-hidden="true">
+        <div class="term-cmd">
+          <div class="term-cmd-code">
+            <span class="term-prompt">$</span>
+            <span class="term-input">trackcli "Matchbox Twenty - Back 2 Good"<span class="term-cursor" aria-hidden="true"></span></span>
+          </div>
+        </div>
+        <div class="term-output">
+          <p class="term-line"><span class="term-tag-sage">trackcli</span> Comando base: detecta si pasaste nombre, URL o archivo</p>
+          <p class="term-line"><span class="term-tag-butter">"Artista - Canción"</span> Consulta directa entre comillas</p>
+          <p class="term-line"><span class="term-tag-lavender">--format</span> Opcional: elige salida en mp3, m4a u opus</p>
+        </div>
+        <div class="term-inspector">
+          <div class="inspector-cell">
+            <span class="inspector-key">Formatos</span>
+            <span class="inspector-val">mp3 · m4a · opus</span>
+          </div>
+          <div class="inspector-cell">
+            <span class="inspector-key">Flags útiles</span>
+            <span class="inspector-val">-o carpeta · -m sin carátula</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 3: By URL / Album -->
+      <div id="panel-url" role="tabpanel" aria-labelledby="tab-url" class="term-panel" hidden aria-hidden="true">
+        <div class="term-cmd">
+          <div class="term-cmd-code">
+            <span class="term-prompt">$</span>
+            <span class="term-input">trackcli "https://www.youtube.com/watch?v=HxfE6PJmGS8&amp;list=RDHxfE6PJmGS8&amp;start_radio=1" -o ~/Music<span class="term-cursor" aria-hidden="true"></span></span>
+          </div>
+        </div>
+        <div class="term-output">
+          <p class="term-line"><span class="term-tag-sage">"https://..."</span> Enlace entre comillas (YouTube, Spotify o Apple Music)</p>
+          <p class="term-line"><span class="term-tag-butter">-o ~/Music</span> Carpeta de salida opcional</p>
+          <p class="term-line"><span class="term-tag-lavender">--playlist</span> Opcional: descarga toda la lista si el enlace trae &amp;list=</p>
+        </div>
+        <div class="term-inspector">
+          <div class="inspector-cell">
+            <span class="inspector-key">Fuentes</span>
+            <span class="inspector-val">YouTube · Spotify · Apple</span>
+          </div>
+          <div class="inspector-cell">
+            <span class="inspector-key">Por lote</span>
+            <span class="inspector-val">trackcli list.txt -c 4</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Real Install Command Strip -->
+    <div class="term-install-bar">
+      <div class="term-install-code">
+        <span class="term-install-label">Instalar</span>
+        <span class="term-install-cmd">npm i -g https://github.com/01-Menjivar/TrackCLI/archive/refs/tags/v0.2.3.tar.gz</span>
+      </div>
+      <button
+        type="button"
+        class="term-copy-btn mono"
+        data-copy-cmd="npm install --global https://github.com/01-Menjivar/TrackCLI/archive/refs/tags/v0.2.3.tar.gz"
+      >
+        Copiar
+      </button>
+    </div>
+  </div>
+
+  <!-- Personal Story Note & Action Footer -->
+  <div class="workbench-footer">
+    <div class="author-note">
+      <span class="note-label mono">Por qué construí TrackCLI</span>
+      <p class="note-copy">{featuredProject.personalNote}</p>
+    </div>
+
+    <div class="workbench-actions">
+      <p class="built-with-badge">
+        <span class="built-with-dot tone-sage" aria-hidden="true"></span>
+        <span>{featuredProject.builtWith}</span>
+      </p>
+      <a
+        href={featuredProject.githubUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="brutal-btn brutal-btn--butter"
+      >
+        Ver TrackCLI en GitHub<span class="sr-only"> (abre en nueva pestaña)</span>
+      </a>
+    </div>
+  </div>
+</article>
+
+<style>
+  .workbench {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .workbench-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px;
+    background-color: var(--bg-card);
+    border-bottom: var(--border-width) solid var(--border-ink);
+  }
+
+  .workbench-title-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .status-dot {
+    width: 10px;
+    height: 10px;
+    background-color: var(--pastel-peach);
+    border: 1.5px solid var(--border-ink);
+    transition: background-color 180ms ease, transform 180ms var(--ease-tactile);
+  }
+
+  .status-dot.is-running {
+    background-color: var(--pastel-sage);
+    transform: scale(1.25);
+  }
+
+  .workbench-name {
+    font-size: 0.78125rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .workbench-intro {
+    padding: 18px 20px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .workbench-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .workbench-heading {
+    font-size: 1.5rem;
+    color: var(--ink);
+  }
+
+  .workbench-desc {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+
+  .mode-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .stage-tab {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 8px 10px;
+    text-align: left;
+    background-color: var(--bg-card);
+    color: var(--ink);
+    border: 1.5px solid var(--border-ink);
+    box-shadow: 2px 2px 0px var(--shadow-ink);
+    cursor: pointer;
+    transition:
+      transform 160ms var(--ease-tactile),
+      box-shadow 160ms var(--ease-tactile),
+      background-color 150ms ease;
+  }
+
+  .stage-tab:hover:not(.active) {
+    background-color: var(--pastel-butter);
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0px var(--shadow-ink);
+  }
+
+  .stage-tab:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0px 0px 0px var(--shadow-ink);
+    transition-duration: 60ms;
+  }
+
+  .stage-tab.active {
+    background-color: var(--pastel-butter);
+    transform: translate(2px, 2px);
+    box-shadow: 0px 0px 0px var(--shadow-ink);
+  }
+
+  .terminal-window {
+    margin: 0 20px;
+    padding: 16px;
+    min-width: 0;
+    background-color: var(--term-bg);
+    color: var(--term-text);
+    border: var(--border-width) solid var(--border-ink);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .term-panels-stack {
+    display: grid;
+  }
+
+  .term-panel {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .term-panel[hidden] {
+    display: flex;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .term-panel.is-animating .term-cmd {
+    animation: termLineIn 220ms var(--ease-out-expo) both;
+  }
+
+  .term-panel.is-animating .term-line {
+    animation: termLineIn 240ms var(--ease-out-expo) both;
+  }
+
+  .term-panel.is-animating .term-line:nth-child(1) {
+    animation-delay: 45ms;
+  }
+
+  .term-panel.is-animating .term-line:nth-child(2) {
+    animation-delay: 100ms;
+  }
+
+  .term-panel.is-animating .term-line:nth-child(3) {
+    animation-delay: 155ms;
+  }
+
+  .term-panel.is-animating .inspector-cell {
+    animation: termCellStamp 260ms var(--ease-out-expo) both;
+  }
+
+  .term-panel.is-animating .inspector-cell:nth-child(1) {
+    animation-delay: 185ms;
+  }
+
+  .term-panel.is-animating .inspector-cell:nth-child(2) {
+    animation-delay: 230ms;
+  }
+
+  @keyframes termLineIn {
+    from {
+      opacity: 0;
+      transform: translateX(-6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes termCellStamp {
+    from {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .term-cmd {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--term-border);
+    font-size: 0.8125rem;
+    word-break: break-word;
+  }
+
+  .term-cmd-code {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .term-prompt {
+    color: var(--term-sage);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .term-input {
+    color: var(--term-text);
+    font-weight: 600;
+  }
+
+  .term-cursor {
+    display: inline-block;
+    width: 7px;
+    height: 1.05em;
+    margin-left: 4px;
+    vertical-align: -2px;
+    background-color: var(--term-butter);
+    animation: cursorBlink 1.05s steps(2, start) infinite;
+  }
+
+  @keyframes cursorBlink {
+    0%, 49% {
+      opacity: 1;
+    }
+    50%, 100% {
+      opacity: 0;
+    }
+  }
+
+  .term-copy-btn {
+    flex-shrink: 0;
+    min-height: 36px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    background-color: var(--term-surface);
+    color: var(--term-muted);
+    border: 1px solid var(--term-border);
+    cursor: pointer;
+    transition:
+      background-color 140ms ease,
+      color 140ms ease,
+      border-color 140ms ease,
+      transform 120ms var(--ease-tactile);
+  }
+
+  @media (pointer: coarse) {
+    .term-copy-btn {
+      min-height: 44px;
+      padding: 8px 14px;
+    }
+  }
+
+  .term-copy-btn:hover {
+    background-color: var(--term-butter);
+    color: var(--term-bg);
+    border-color: var(--term-butter);
+    transform: translateY(-1px);
+  }
+
+  .term-copy-btn:active {
+    transform: translateY(1px);
+  }
+
+  .term-copy-btn.is-copied {
+    background-color: var(--term-sage);
+    color: var(--term-bg);
+    border-color: var(--term-sage);
+  }
+
+  .term-output {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.78125rem;
+    line-height: 1.5;
+    color: var(--term-muted);
+  }
+
+  .term-tag-sage {
+    color: var(--term-sage);
+    font-weight: 600;
+  }
+
+  .term-tag-butter {
+    color: var(--term-butter);
+    font-weight: 600;
+  }
+
+  .term-tag-lavender {
+    color: var(--term-lavender);
+    font-weight: 600;
+  }
+
+  .term-inspector {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    padding-top: 8px;
+  }
+
+  .inspector-cell {
+    background-color: var(--term-surface);
+    border: 1px solid var(--term-border);
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .inspector-key {
+    font-size: 0.6875rem;
+    color: var(--term-muted);
+  }
+
+  .inspector-val {
+    font-size: 0.78125rem;
+    font-weight: 600;
+    color: var(--term-text);
+  }
+
+  .term-install-bar {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--term-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .term-install-code {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    font-size: 0.72rem;
+  }
+
+  .term-install-label {
+    flex-shrink: 0;
+    color: var(--term-butter);
+    font-weight: 700;
+  }
+
+  .term-install-cmd {
+    color: var(--term-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .workbench-footer {
+    padding: 16px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .author-note {
+    background-color: var(--bg-card);
+    border: 1.5px solid var(--border-ink);
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .note-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .note-copy {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--ink-muted);
+  }
+
+  .workbench-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .workbench-actions .built-with-badge {
+    background-color: var(--bg-card);
+  }
+
+  @media (max-width: 600px) {
+    .mode-tabs {
+      grid-template-columns: 1fr;
+    }
+
+    .term-inspector {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  function setupWorkbenchTabs() {
+    const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.stage-tab'));
+    const panels = Array.from(document.querySelectorAll<HTMLElement>('.term-panel'));
+    const statusDot = document.querySelector<HTMLElement>('.status-dot');
+    if (!tabs.length || !panels.length) return;
+
+    let statusTimer: number | undefined;
+
+    const activateStage = (tab: HTMLButtonElement) => {
+      const targetStage = tab.getAttribute('data-stage');
+
+      tabs.forEach((t) => {
+        const isSelected = t === tab;
+        t.classList.toggle('active', isSelected);
+        t.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        t.setAttribute('tabindex', isSelected ? '0' : '-1');
+      });
+
+      panels.forEach((panel) => {
+        const isMatch = panel.id === `panel-${targetStage}`;
+        if (isMatch) {
+          panel.removeAttribute('hidden');
+          panel.removeAttribute('aria-hidden');
+          panel.classList.add('active');
+          panel.classList.remove('is-animating');
+          void panel.offsetWidth;
+          panel.classList.add('is-animating');
+        } else {
+          panel.setAttribute('hidden', '');
+          panel.setAttribute('aria-hidden', 'true');
+          panel.classList.remove('active', 'is-animating');
+        }
+      });
+
+      if (statusDot) {
+        statusDot.classList.add('is-running');
+        window.clearTimeout(statusTimer);
+        statusTimer = window.setTimeout(() => {
+          statusDot.classList.remove('is-running');
+        }, 360);
+      }
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => activateStage(tab));
+
+      tab.addEventListener('keydown', (event) => {
+        let nextIndex: number | null = null;
+        if (event.key === 'ArrowRight') {
+          nextIndex = (index + 1) % tabs.length;
+        } else if (event.key === 'ArrowLeft') {
+          nextIndex = (index - 1 + tabs.length) % tabs.length;
+        } else if (event.key === 'Home') {
+          nextIndex = 0;
+        } else if (event.key === 'End') {
+          nextIndex = tabs.length - 1;
+        }
+        if (nextIndex === null) return;
+        event.preventDefault();
+        const nextTab = tabs[nextIndex];
+        activateStage(nextTab);
+        nextTab.focus();
+      });
+    });
+
+    // Copy command buttons inside terminal
+    const copyButtons = document.querySelectorAll<HTMLButtonElement>('.term-copy-btn');
+    const copyStatus = document.getElementById('term-copy-status');
+    copyButtons.forEach((btn) => {
+      let resetTimer: number | undefined;
+      btn.addEventListener('click', async () => {
+        const cmd = btn.getAttribute('data-copy-cmd');
+        if (!cmd) return;
+        try {
+          await navigator.clipboard.writeText(cmd);
+          btn.textContent = 'Copiado';
+          btn.classList.add('is-copied');
+          if (copyStatus) copyStatus.textContent = 'Comando copiado al portapapeles';
+          window.clearTimeout(resetTimer);
+          resetTimer = window.setTimeout(() => {
+            btn.textContent = 'Copiar';
+            btn.classList.remove('is-copied');
+            if (copyStatus) copyStatus.textContent = '';
+          }, 1800);
+        } catch {
+          btn.textContent = 'Sin permiso';
+          if (copyStatus) copyStatus.textContent = 'No se pudo copiar automáticamente; selecciona el comando manualmente';
+          window.clearTimeout(resetTimer);
+          resetTimer = window.setTimeout(() => {
+            btn.textContent = 'Copiar';
+            if (copyStatus) copyStatus.textContent = '';
+          }, 1800);
+        }
+      });
+    });
+  }
+
+  setupWorkbenchTabs();
+  document.addEventListener('astro:after-swap', setupWorkbenchTabs);
+</script>

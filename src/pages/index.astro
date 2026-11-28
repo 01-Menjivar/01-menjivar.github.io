@@ -1,0 +1,1094 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import TrackCliWorkbench from '../components/TrackCliWorkbench.astro';
+import CertIllustration from '../components/CertIllustration.astro';
+import ProjectIllustration from '../components/ProjectIllustration.astro';
+import PokemonMiniBoard from '../components/PokemonMiniBoard.astro';
+import { projects, experiences, certifications, techPillars } from '../data/projects';
+---
+
+<BaseLayout
+  title="Oscar Menjivar (@01-Menjivar)"
+  description="Portafolio y proyectos de Oscar Menjivar. Estudiante de último año de Ingeniería de Software."
+>
+  <Header />
+
+  <main id="main" class="wrapper workshop-layout">
+    <!-- Hero Section: Personal Manifesto + Interactive TrackCLI Workbench -->
+    <section class="hero-grid" aria-label="Presentación y proyecto principal">
+      <div class="manifesto-card brutal-box">
+        <div class="manifesto-top-strip tone-butter">
+          <span class="strip-status mono">5.º año · UCA</span>
+        </div>
+
+        <div class="manifesto-body">
+          <h1 class="hero-headline">
+            Hola, soy Oscar
+          </h1>
+
+          <p class="hero-lead">
+            Estudio el último año de Ingeniería de Software. Soy una persona curiosa, que ama aprender y ayudar.
+          </p>
+
+          <div class="fact-grid">
+            <div class="fact-cell tone-lavender">
+              <span class="fact-label mono">Enfoque</span>
+              <span class="fact-value">Desarrollo web, testing y diseño de interfaces</span>
+            </div>
+            <div class="fact-cell tone-peach">
+              <span class="fact-label mono">Intereses</span>
+              <span class="fact-value">Desarrollo de software, las matemáticas y el comportamiento humano</span>
+            </div>
+          </div>
+
+          <div class="hero-cta-row">
+            <a href="#proyectos" class="brutal-btn brutal-btn--indigo">
+              Ver proyectos
+            </a>
+            <a href="#experiencia" class="brutal-btn brutal-btn--sage">
+              Experiencia
+            </a>
+            <a
+              href="https://github.com/01-Menjivar"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="brutal-btn"
+            >
+              Perfil en GitHub<span class="sr-only"> (abre en nueva pestaña)</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Right: Current Status & Editorial Workshop Card -->
+      <aside class="status-card brutal-box" aria-label="Estado actual y rol">
+        <div class="status-card-bar tone-lavender">
+          <span class="mono">Estado actual</span>
+        </div>
+
+        <div class="status-illustration" aria-hidden="true">
+          <svg viewBox="0 0 380 144" fill="none" xmlns="http://www.w3.org/2000/svg" class="hero-art-svg">
+            <defs>
+              <pattern id="hero-grid" width="16" height="16" patternUnits="userSpaceOnUse">
+                <path d="M 16 0 L 0 0 0 16" fill="none" stroke="var(--ink)" stroke-width="0.7" stroke-opacity="0.14" />
+              </pattern>
+            </defs>
+            <rect width="380" height="144" fill="url(#hero-grid)" />
+
+            <!-- Connector rail -->
+            <path d="M234 72 H266" stroke="var(--ink)" stroke-width="2.4" stroke-dasharray="5 4" stroke-linecap="round" />
+            <circle cx="250" cy="72" r="4" fill="var(--pastel-butter)" stroke="var(--ink)" stroke-width="2" />
+
+            <!-- Project Roadmap / Sprint Board (Left) -->
+            <g class="hero-board">
+              <rect x="24" y="20" width="206" height="104" fill="var(--shadow-ink)" transform="translate(4 4)" />
+              <rect x="24" y="20" width="206" height="104" fill="var(--bg-card)" stroke="var(--ink)" stroke-width="2.5" />
+              <!-- Dark top HUD strip -->
+              <rect x="24" y="20" width="206" height="20" fill="var(--term-bg)" stroke="var(--ink)" stroke-width="2.5" />
+              <circle cx="36" cy="30" r="2.6" fill="var(--pastel-peach)" />
+              <circle cx="45" cy="30" r="2.6" fill="var(--pastel-butter)" />
+              <circle cx="54" cy="30" r="2.6" fill="var(--pastel-sage)" />
+              <rect x="176" y="25" width="44" height="10" fill="var(--pastel-sage)" stroke="var(--ink)" stroke-width="1.4" />
+              <line x1="183" y1="30" x2="213" y2="30" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" />
+
+              <!-- Subtle sprint column guides -->
+              <line x1="78" y1="42" x2="78" y2="122" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 3" opacity="0.2" />
+              <line x1="132" y1="42" x2="132" y2="122" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 3" opacity="0.2" />
+              <line x1="186" y1="42" x2="186" y2="122" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 3" opacity="0.2" />
+
+              <!-- Track 1: Completed milestone (Sage) -->
+              <rect x="36" y="50" width="90" height="16" fill="var(--pastel-sage)" stroke="var(--ink)" stroke-width="2" />
+              <line x1="45" y1="58" x2="96" y2="58" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" />
+              <circle cx="116" cy="58" r="4.5" fill="var(--bg-card)" stroke="var(--ink)" stroke-width="1.6" />
+              <path d="M114 58.2 L115.5 59.7 L118.4 56.6" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+
+              <!-- Track 2: Active sprint (Indigo) -->
+              <rect x="74" y="74" width="108" height="16" fill="var(--accent-indigo)" stroke="var(--ink)" stroke-width="2" />
+              <line x1="84" y1="82" x2="146" y2="82" stroke="var(--bg-card)" stroke-width="2.2" stroke-linecap="round" />
+              <rect x="166" y="78" width="8" height="8" fill="var(--pastel-butter)" stroke="var(--ink)" stroke-width="1.5" transform="rotate(45 170 82)" />
+
+              <!-- Track 3: Next deliverable (Lavender) -->
+              <rect x="114" y="98" width="102" height="16" fill="var(--pastel-lavender)" stroke="var(--ink)" stroke-width="2" />
+              <line x1="124" y1="106" x2="184" y2="106" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" />
+              <circle cx="204" cy="106" r="3.5" fill="var(--pastel-peach)" stroke="var(--ink)" stroke-width="1.6" />
+
+              <!-- Active "Today" cursor line -->
+              <line x1="150" y1="42" x2="150" y2="122" stroke="var(--accent-clay)" stroke-width="2" stroke-dasharray="4 3" />
+              <path d="M145 41 H155 L150 47 Z" fill="var(--accent-clay)" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round" />
+            </g>
+
+            <!-- Engineering & Coordination Emblem (Right) -->
+            <g class="hero-emblem" transform="translate(266 30)">
+              <rect x="0" y="0" width="84" height="84" fill="var(--shadow-ink)" transform="translate(4 4)" />
+              <rect x="0" y="0" width="84" height="84" fill="var(--term-bg)" stroke="var(--ink)" stroke-width="2.5" />
+              <!-- Subtle corner drafting ticks -->
+              <path d="M10 16 V10 H16 M74 68 V74 H68" stroke="var(--term-muted)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+              <!-- Geometric code + coordination mark: < ◆ > -->
+              <path d="M29 29 L16 42 L29 55" stroke="var(--term-sage)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M55 29 L68 42 L55 55" stroke="var(--term-lavender)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+              <rect x="35.5" y="35.5" width="13" height="13" fill="var(--term-butter)" stroke="var(--ink)" stroke-width="1.8" transform="rotate(45 42 42)" />
+              <!-- Orbiting active verified badge -->
+              <circle cx="84" cy="10" r="11" fill="var(--pastel-sage)" stroke="var(--ink)" stroke-width="2.2" />
+              <path d="M80 10.2 L83 13.2 L89 7.2" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="status-card-body">
+          <div class="status-item">
+            <span class="status-label mono">Rol actual</span>
+            <p class="status-primary">Coordinador de proyectos</p>
+            <p class="status-secondary">DiiMO Technologies · Híbrido</p>
+          </div>
+
+          <div class="status-divider"></div>
+
+          <div class="status-item">
+            <span class="status-label mono">Formación</span>
+            <p class="status-primary">Ingeniería de Software (5.º año)</p>
+            <p class="status-secondary">Universidad Centroamericana José Simeón Cañas</p>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="proyectos" class="section-frame">
+      <div class="section-tab-bar">
+        <h2 class="section-title">Proyectos</h2>
+      </div>
+
+      <div class="projects-bento">
+        <TrackCliWorkbench />
+
+        {projects.map((project) => (
+          <article class="project-card brutal-box">
+            <div class={`project-card-bar tone-${project.tone}`}>
+              <span class="project-kind mono">{project.kind}</span>
+              <span class="project-year mono">{project.year}</span>
+            </div>
+
+            <ProjectIllustration id={project.id} />
+
+            <div class="project-card-body">
+              <h3 class="project-card-title">{project.title}</h3>
+              <p class="project-card-desc">{project.description}</p>
+
+              {project.id === 'memory-pokemon' ? (
+                <PokemonMiniBoard />
+              ) : (
+                <div class={`project-note tone-${project.tone}`}>
+                  <span class="project-note-heading mono">Detrás del código</span>
+                  <p class="project-note-text">{project.personalNote}</p>
+                </div>
+              )}
+
+              <div class="project-card-footer">
+                <p class="built-with-badge">
+                  <span class={`built-with-dot tone-${project.tone}`} aria-hidden="true"></span>
+                  <span>{project.builtWith}</span>
+                </p>
+
+                <div class="project-actions">
+                  {project.demoUrl && (
+                    <a
+                      href={project.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class={`brutal-btn brutal-btn--${project.tone} project-link-btn`}
+                    >
+                      Jugar ahora<span class="sr-only"> (abre en nueva pestaña)</span>
+                    </a>
+                  )}
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class={`brutal-btn ${project.demoUrl ? '' : `brutal-btn--${project.tone}`} project-link-btn`}
+                  >
+                    Ver en GitHub<span class="sr-only"> (abre en nueva pestaña)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experiencia" class="section-frame">
+      <div class="section-tab-bar">
+        <h2 class="section-title">Experiencia</h2>
+        <span class="section-subtitle">Producto, diseño UX, desarrollo web y soporte TI</span>
+      </div>
+
+      <div class="experience-list">
+        {experiences.map((exp) => (
+          <article class="exp-card brutal-box">
+            <div class="exp-header">
+              <div class="exp-org-group">
+                <span class={`exp-monogram mono tone-${exp.tone}`} aria-hidden="true">
+                  {exp.monogram}
+                </span>
+                <div class="exp-org-meta">
+                  <div class="exp-org-title-row">
+                    <h3 class="exp-company">{exp.company}</h3>
+                    {exp.totalDuration && (
+                      <span class="brutal-tag exp-total-duration">{exp.totalDuration}</span>
+                    )}
+                  </div>
+                  <p class="exp-location mono">
+                    {exp.modality}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class={`exp-roles ${exp.roles.length > 1 ? 'exp-roles--timeline' : ''}`}>
+              {exp.roles.map((role) => (
+                <div class="exp-role-item">
+                  {exp.roles.length > 1 && (
+                    <span
+                      class={`exp-timeline-dot ${role.current ? 'exp-timeline-dot--current' : ''}`}
+                      aria-hidden="true"
+                    ></span>
+                  )}
+                  <div class="exp-role-content">
+                    <div class="exp-role-top">
+                      <h4 class="exp-role-title">{role.title}</h4>
+                      {role.current && (
+                        <span class="exp-current-badge mono">Actualmente</span>
+                      )}
+                    </div>
+                    <p class="exp-role-type">{role.employmentType}</p>
+                    <p class="exp-role-dates mono">
+                      {role.period} · {role.duration}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Tech Pillars / Toolbox Section -->
+    <section id="herramientas" class="section-frame">
+      <div class="section-tab-bar">
+        <h2 class="section-title">Herramientas y tecnologías</h2>
+        <span class="section-subtitle">Lenguajes y frameworks que uso</span>
+      </div>
+
+      <div class="pillars-grid">
+        {techPillars.map((pillar) => (
+          <div class={`pillar-card brutal-box tone-${pillar.tone}`}>
+            <div class="pillar-header">
+              <h3 class="pillar-title">{pillar.label}</h3>
+              <p class="pillar-subtitle">{pillar.subtitle}</p>
+            </div>
+            <ul class="pillar-tags" aria-label={pillar.label}>
+              {pillar.items.map((item) => (
+                <li class="brutal-tag">{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Studies & Certifications Section -->
+    <section id="certificaciones" class="section-frame">
+      <div class="section-tab-bar">
+        <h2 class="section-title">Estudios y certificaciones</h2>
+        <span class="section-subtitle">University of Helsinki & INSAFORP</span>
+      </div>
+
+      <div class="certs-grid">
+        {certifications.map((cert) => (
+          <article class="cert-card brutal-box">
+            <div class={`cert-card-top tone-${cert.tone}`}>
+              <span class="cert-issuer mono">{cert.issuer}</span>
+              <span class="cert-year mono">{cert.year}</span>
+            </div>
+
+            <CertIllustration kind={cert.illustration} />
+
+            <div class="cert-card-content">
+              <h3 class="cert-name">{cert.title}</h3>
+              <p class="cert-summary">{cert.summary}</p>
+              <div class="cert-action">
+                {cert.url ? (
+                  <a
+                    href={cert.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class={`brutal-btn brutal-btn--${cert.tone}`}
+                  >
+                    Ver certificado<span class="sr-only"> (abre en nueva pestaña)</span>
+                  </a>
+                ) : (
+                  <span class="brutal-tag cert-verified-tag">
+                    Formación acreditada · {cert.year}
+                  </span>
+                )}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="contact-banner brutal-box tone-peach" aria-label="Canales de contacto">
+      <div class="contact-copy">
+        <h2 class="contact-heading">Contacto</h2>
+        <p class="contact-text">
+          Si quieres hablar sobre algún proyecto, código o colaborar en algo, escríbeme por cualquiera de estos medios.
+        </p>
+      </div>
+
+      <div class="contact-buttons">
+        <a
+          href="https://github.com/01-Menjivar"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="brutal-btn"
+        >
+          GitHub · @01-Menjivar<span class="sr-only"> (abre en nueva pestaña)</span>
+        </a>
+        <a
+          href="https://www.linkedin.com/in/oscar-ayala-b05236391/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="brutal-btn brutal-btn--butter"
+        >
+          LinkedIn · Oscar Ayala<span class="sr-only"> (abre en nueva pestaña)</span>
+        </a>
+        <a
+          href="mailto:oemayala@gmail.com"
+          class="brutal-btn brutal-btn--sage"
+        >
+          oemayala@gmail.com
+        </a>
+        <button
+          type="button"
+          id="copy-email-btn"
+          class="brutal-btn"
+          data-email="oemayala@gmail.com"
+          aria-live="polite"
+        >
+          Copiar correo
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrapper footer-inner mono">
+      <span>Oscar Menjivar</span>
+      <span>@01-Menjivar</span>
+    </div>
+  </footer>
+</BaseLayout>
+
+<style>
+  .workshop-layout {
+    padding-top: 40px;
+    padding-bottom: 72px;
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+  }
+
+  /* Hero Split Grid */
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.24fr 0.76fr;
+    gap: 28px;
+    align-items: stretch;
+  }
+
+  .manifesto-card {
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-lg);
+    animation: heroCardIn 420ms var(--ease-out-expo) backwards;
+  }
+
+  .status-card {
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-lg);
+    animation: heroCardIn 460ms var(--ease-out-expo) 90ms backwards;
+  }
+
+  .status-card-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 18px;
+    border-bottom: var(--border-width) solid var(--border-ink);
+    font-size: 0.78125rem;
+    font-weight: 700;
+  }
+
+  .status-illustration {
+    width: 100%;
+    aspect-ratio: 380 / 144;
+    background-color: var(--bg-subtle);
+    border-bottom: var(--border-width) solid var(--border-ink);
+    overflow: hidden;
+  }
+
+  .hero-art-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .hero-board,
+  .hero-emblem {
+    transition: transform 320ms var(--ease-out-expo);
+  }
+
+  .status-illustration:hover .hero-board {
+    transform: translateY(-3px);
+  }
+
+  .status-illustration:hover .hero-emblem {
+    transform: translate(266px, 26px) rotate(-3deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .status-illustration:hover .hero-board {
+      transform: none;
+    }
+
+    .status-illustration:hover .hero-emblem {
+      transform: translate(266px, 30px);
+    }
+  }
+
+  .status-card-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+    flex: 1;
+  }
+
+  .status-item {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .status-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+  }
+
+  .status-primary {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.25;
+  }
+
+  .status-secondary {
+    font-size: 0.875rem;
+    color: var(--ink-muted);
+    line-height: 1.45;
+  }
+
+  .status-divider {
+    height: 1.5px;
+    background-color: var(--border-ink);
+    opacity: 0.22;
+  }
+
+  @keyframes heroCardIn {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .manifesto-top-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 10px 20px;
+    border-bottom: var(--border-width) solid var(--border-ink);
+    font-size: 0.78125rem;
+    font-weight: 600;
+  }
+
+  .manifesto-body {
+    padding: 28px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 22px;
+    flex: 1;
+  }
+
+  .hero-headline {
+    font-size: clamp(2rem, 3.6vw, 2.85rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    max-width: 22ch;
+  }
+
+  .hero-lead {
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--ink-muted);
+    max-width: 62ch;
+  }
+
+  .fact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .fact-cell {
+    padding: 14px 16px;
+    border: var(--border-width) solid var(--border-ink);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .fact-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .fact-value {
+    font-size: 0.875rem;
+    line-height: 1.45;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .hero-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 4px;
+  }
+
+  /* Projects Bento Grid */
+  .projects-bento {
+    display: grid;
+    grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.88fr);
+    gap: 24px;
+    padding: 24px;
+    background-color: var(--bg-card);
+    border: var(--border-width) solid var(--border-ink);
+    box-shadow: var(--shadow-md);
+    align-items: stretch;
+  }
+
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .project-card-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 16px;
+    border-bottom: var(--border-width) solid var(--border-ink);
+    font-size: 0.78125rem;
+    font-weight: 700;
+  }
+
+  .project-card-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex: 1;
+  }
+
+  .project-card-title {
+    font-size: 1.35rem;
+    color: var(--ink);
+  }
+
+  .project-card-desc {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--ink-muted);
+    max-width: 65ch;
+  }
+
+  .project-note {
+    padding: 12px 14px;
+    border: 1.5px solid var(--border-ink);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .project-note-heading {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .project-note-text {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .project-card-footer {
+    margin-top: auto;
+    padding-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    align-items: stretch;
+  }
+
+  .project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .project-link-btn {
+    flex: 1 1 160px;
+    padding: 13px 18px;
+    font-size: 0.98rem;
+  }
+
+  /* Experience Section */
+  .experience-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 24px;
+    background-color: var(--bg-card);
+    border: var(--border-width) solid var(--border-ink);
+    box-shadow: var(--shadow-md);
+  }
+
+  .exp-card {
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .exp-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .exp-org-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .exp-monogram {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--ink);
+    border: var(--border-width) solid var(--border-ink);
+    box-shadow: 2px 2px 0px var(--shadow-ink);
+  }
+
+  .exp-org-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .exp-org-title-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .exp-company {
+    font-size: 1.15rem;
+    color: var(--ink);
+    line-height: 1.25;
+  }
+
+  .exp-total-duration {
+    background-color: var(--bg-subtle);
+  }
+
+  .exp-location {
+    font-size: 0.78125rem;
+    color: var(--ink-muted);
+  }
+
+  .exp-roles {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-left: 58px;
+  }
+
+  .exp-roles--timeline {
+    position: relative;
+    padding-left: 58px;
+  }
+
+  .exp-roles--timeline::before {
+    content: "";
+    position: absolute;
+    left: 21px;
+    top: 10px;
+    bottom: 18px;
+    width: 2px;
+    background-color: var(--border-ink);
+    opacity: 0.35;
+  }
+
+  .exp-role-item {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .exp-timeline-dot {
+    position: absolute;
+    left: -42px;
+    top: 7px;
+    width: 12px;
+    height: 12px;
+    background-color: var(--bg-subtle);
+    border: 2px solid var(--border-ink);
+  }
+
+  .exp-timeline-dot--current {
+    background-color: var(--accent-pine);
+  }
+
+  .exp-role-content {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex: 1;
+  }
+
+  .exp-role-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .exp-role-title {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .exp-current-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 9px;
+    background-color: var(--accent-pine);
+    color: var(--bg-card);
+    border: 1.5px solid var(--border-ink);
+  }
+
+  .exp-role-type {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .exp-role-dates {
+    font-size: 0.78125rem;
+    color: var(--ink-muted);
+  }
+
+  /* Tech Pillars Grid */
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 24px;
+    background-color: var(--bg-card);
+    border: var(--border-width) solid var(--border-ink);
+    box-shadow: var(--shadow-md);
+  }
+
+  .pillar-card {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 18px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .pillar-header {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .pillar-title {
+    font-size: 1.2rem;
+    color: var(--ink);
+  }
+
+  .pillar-subtitle {
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  .pillar-tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Certifications Grid (5-card balanced layout: 3 on top, 2 on bottom) */
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 20px;
+    padding: 24px;
+    background-color: var(--bg-card);
+    border: var(--border-width) solid var(--border-ink);
+    box-shadow: var(--shadow-md);
+  }
+
+  .cert-card {
+    grid-column: span 2;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .cert-card:nth-child(4),
+  .cert-card:nth-child(5) {
+    grid-column: span 3;
+  }
+
+  .cert-verified-tag {
+    background-color: var(--bg-subtle);
+  }
+
+  .cert-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 16px;
+    border-bottom: var(--border-width) solid var(--border-ink);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .cert-card-content {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+  }
+
+  .cert-name {
+    font-size: 1.15rem;
+    color: var(--ink);
+  }
+
+  .cert-summary {
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--ink-muted);
+    flex: 1;
+  }
+
+  .cert-action {
+    padding-top: 6px;
+  }
+
+  /* Contact Banner */
+  .contact-banner {
+    padding: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .contact-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 54ch;
+  }
+
+  .contact-heading {
+    font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+    color: var(--ink);
+  }
+
+  .contact-text {
+    font-size: 0.96875rem;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+
+  .contact-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  /* Footer */
+  .site-footer {
+    margin-top: auto;
+    border-top: var(--border-width) solid var(--border-ink);
+    background-color: var(--bg-card);
+    padding: 20px 0;
+  }
+
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 0.78125rem;
+    color: var(--ink-muted);
+  }
+
+  @media (max-width: 960px) {
+    .hero-grid,
+    .projects-bento {
+      grid-template-columns: 1fr;
+    }
+
+    .pillars-grid,
+    .certs-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .cert-card,
+    .cert-card:nth-child(4),
+    .cert-card:nth-child(5) {
+      grid-column: auto;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .projects-bento,
+    .experience-list {
+      padding: 16px;
+    }
+
+    .exp-card {
+      padding: 16px;
+    }
+
+    .exp-roles {
+      padding-left: 0;
+    }
+
+    .exp-roles--timeline {
+      padding-left: 24px;
+    }
+
+    .exp-roles--timeline::before {
+      left: 5px;
+    }
+
+    .exp-timeline-dot {
+      left: -24px;
+    }
+
+    .fact-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .manifesto-body {
+      padding: 20px 18px;
+    }
+
+    .contact-banner {
+      padding: 20px;
+    }
+  }
+</style>
+
+<script>
+  function setupCopyEmail() {
+    const btn = document.getElementById('copy-email-btn') as HTMLButtonElement | null;
+    if (!btn) return;
+
+    let resetTimer: number | undefined;
+    btn.addEventListener('click', async () => {
+      const email = btn.getAttribute('data-email');
+      if (!email) return;
+
+      try {
+        await navigator.clipboard.writeText(email);
+        btn.textContent = '¡Correo copiado!';
+        btn.classList.add('is-confirmed');
+        window.clearTimeout(resetTimer);
+        resetTimer = window.setTimeout(() => {
+          btn.textContent = 'Copiar correo';
+          btn.classList.remove('is-confirmed');
+        }, 2200);
+      } catch {
+        btn.textContent = 'No se pudo copiar';
+        window.clearTimeout(resetTimer);
+        resetTimer = window.setTimeout(() => {
+          btn.textContent = 'Copiar correo';
+        }, 2200);
+      }
+    });
+  }
+
+  setupCopyEmail();
+  document.addEventListener('astro:after-swap', setupCopyEmail);
+</script>

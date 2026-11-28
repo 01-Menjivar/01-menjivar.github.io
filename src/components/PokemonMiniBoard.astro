@@ -1,0 +1,377 @@
+---
+const cards = [
+  { id: 'elec-1', pair: 'electric', label: 'Carta Eléctrico', tone: 'butter' },
+  { id: 'elec-2', pair: 'electric', label: 'Carta Eléctrico', tone: 'butter' },
+  { id: 'water-1', pair: 'water', label: 'Carta Agua', tone: 'sky' },
+  { id: 'water-2', pair: 'water', label: 'Carta Agua', tone: 'sky' },
+  { id: 'grass-1', pair: 'grass', label: 'Carta Planta', tone: 'sage' },
+  { id: 'grass-2', pair: 'grass', label: 'Carta Planta', tone: 'sage' }
+];
+---
+
+<div class="mini-board-wrap" data-mini-pokemon>
+  <div class="mini-board-hud mono">
+    <div class="mini-hud-left">
+      <span class="mini-hud-dot" aria-hidden="true"></span>
+      <span>Mini · 3×2</span>
+    </div>
+    <div class="mini-hud-right">
+      <span class="mini-moves" data-mini-moves>Movs: 0</span>
+      <button type="button" class="mini-reset-btn mono" data-mini-reset>
+        Reiniciar
+      </button>
+    </div>
+  </div>
+
+  <div class="mini-grid" data-mini-grid role="group" aria-label="Mini tablero de memoria Pokémon">
+    {cards.map((card, idx) => (
+      <button
+        type="button"
+        class={`mini-card mini-card--${card.tone}`}
+        data-mini-card
+        data-pair={card.pair}
+        aria-label={`Carta ${idx + 1}, boca abajo`}
+        aria-pressed="false"
+      >
+        <span class="mini-card-inner">
+          <!-- Face Down (Indigo Pokéball back) -->
+          <span class="mini-face mini-face--back" aria-hidden="true">
+            <svg viewBox="0 0 64 44" fill="none" xmlns="http://www.w3.org/2000/svg" class="mini-icon">
+              <line x1="0" y1="22" x2="64" y2="22" stroke="var(--ink)" stroke-width="2.2" />
+              <circle cx="32" cy="22" r="7" fill="var(--bg-card)" stroke="var(--ink)" stroke-width="2" />
+              <circle cx="32" cy="22" r="2.5" fill="var(--pastel-butter)" />
+            </svg>
+          </span>
+
+          <!-- Face Up (Elemental symbol) -->
+          <span class={`mini-face mini-face--front tone-${card.tone}`} aria-hidden="true">
+            {card.pair === 'electric' && (
+              <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="mini-symbol">
+                <path d="M22 6 L11 22 H19 L17 34 L29 18 H21 Z" fill="var(--bg-card)" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" />
+              </svg>
+            )}
+            {card.pair === 'water' && (
+              <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="mini-symbol">
+                <path d="M20 7 C20 7 10 19.5 10 25.5 C10 30.8 14.5 34 20 34 C25.5 34 30 30.8 30 25.5 C30 19.5 20 7 20 7 Z" fill="var(--bg-card)" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" />
+              </svg>
+            )}
+            {card.pair === 'grass' && (
+              <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="mini-symbol">
+                <path d="M10 31 C10 16 19 9 31 9 C31 20 23 31 10 31 Z" fill="var(--bg-card)" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" />
+                <path d="M10 31 L24 17" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            )}
+          </span>
+        </span>
+      </button>
+    ))}
+  </div>
+
+  <p class="mini-status mono" data-mini-status aria-live="polite">
+    Encuentra los 3 pares
+  </p>
+</div>
+
+<style>
+  .mini-board-wrap {
+    display: flex;
+    flex-direction: column;
+    border: var(--border-width) solid var(--border-ink);
+    background-color: var(--bg-subtle);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .mini-board-hud {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    background-color: var(--term-bg);
+    color: var(--term-text);
+    border-bottom: var(--border-width) solid var(--border-ink);
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+
+  .mini-hud-left,
+  .mini-hud-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+
+  .mini-hud-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--term-butter);
+    border: 1px solid var(--ink);
+  }
+
+  .mini-moves {
+    color: var(--term-sage);
+  }
+
+  .mini-reset-btn {
+    padding: 4px 8px;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    background-color: var(--term-surface);
+    color: var(--term-text);
+    border: 1px solid var(--term-border);
+    cursor: pointer;
+    transition:
+      background-color 140ms ease,
+      color 140ms ease,
+      border-color 140ms ease;
+  }
+
+  .mini-reset-btn:hover {
+    background-color: var(--term-butter);
+    color: var(--term-bg);
+    border-color: var(--term-butter);
+  }
+
+  .mini-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .mini-card {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    min-height: 52px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    perspective: 650px;
+  }
+
+  .mini-card:disabled {
+    cursor: default;
+  }
+
+  .mini-card-inner {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 320ms var(--ease-out-expo);
+  }
+
+  .mini-card:hover:not(:disabled):not(.is-flipped) .mini-card-inner {
+    transform: translateY(-2px);
+  }
+
+  .mini-card.is-flipped .mini-card-inner,
+  .mini-card.is-matched .mini-card-inner {
+    transform: rotateY(180deg);
+  }
+
+  .mini-face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: var(--border-width) solid var(--border-ink);
+    box-shadow: 2px 2px 0px var(--shadow-ink);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .mini-face--back {
+    background-color: var(--accent-indigo);
+    overflow: hidden;
+  }
+
+  .mini-face--front {
+    transform: rotateY(180deg);
+  }
+
+  .mini-card.is-matched .mini-face--front {
+    box-shadow: 0px 0px 0px var(--shadow-ink);
+    outline: 2px solid var(--accent-pine);
+    outline-offset: -4px;
+  }
+
+  .mini-icon {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .mini-symbol {
+    width: 30px;
+    height: 30px;
+    display: block;
+  }
+
+  .mini-status {
+    padding: 7px 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+    background-color: var(--bg-card);
+    border-top: 1.5px solid var(--border-ink);
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  .mini-status.is-win {
+    background-color: var(--pastel-sage);
+    color: var(--ink);
+  }
+
+  @media (pointer: coarse) {
+    .mini-reset-btn {
+      min-height: 34px;
+      padding: 6px 10px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mini-card-inner {
+      transition: none;
+    }
+
+    .mini-card:hover:not(:disabled):not(.is-flipped) .mini-card-inner {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  function setupMiniPokemonBoards() {
+    const boards = document.querySelectorAll<HTMLElement>('[data-mini-pokemon]');
+    boards.forEach((board) => {
+      if (board.dataset.initialized === 'true') return;
+      board.dataset.initialized = 'true';
+
+      const grid = board.querySelector<HTMLElement>('[data-mini-grid]');
+      const movesEl = board.querySelector<HTMLElement>('[data-mini-moves]');
+      const statusEl = board.querySelector<HTMLElement>('[data-mini-status]');
+      const resetBtn = board.querySelector<HTMLButtonElement>('[data-mini-reset]');
+      const cards = Array.from(board.querySelectorAll<HTMLButtonElement>('[data-mini-card]'));
+      if (!grid || !cards.length) return;
+
+      const pairNames: Record<string, string> = {
+        electric: 'Eléctrico',
+        water: 'Agua',
+        grass: 'Planta'
+      };
+
+      let firstCard: HTMLButtonElement | null = null;
+      let isLocked = false;
+      let moves = 0;
+      let matchedPairs = 0;
+      let mismatchTimer: number | undefined;
+      const totalPairs = cards.length / 2;
+
+      const updateLabels = () => {
+        const ordered = Array.from(grid.querySelectorAll<HTMLButtonElement>('[data-mini-card]'));
+        ordered.forEach((card, i) => {
+          const pair = card.dataset.pair ?? '';
+          const typeName = pairNames[pair] ?? pair;
+          if (card.classList.contains('is-matched')) {
+            card.setAttribute('aria-label', `Carta ${i + 1}, ${typeName}, emparejada`);
+          } else if (card.classList.contains('is-flipped')) {
+            card.setAttribute('aria-label', `Carta ${i + 1}, ${typeName}, volteada`);
+          } else {
+            card.setAttribute('aria-label', `Carta ${i + 1}, boca abajo`);
+          }
+        });
+      };
+
+      const shuffleBoard = () => {
+        window.clearTimeout(mismatchTimer);
+        firstCard = null;
+        isLocked = false;
+        moves = 0;
+        matchedPairs = 0;
+
+        const shuffled = [...cards];
+        for (let i = shuffled.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+
+        shuffled.forEach((card) => {
+          card.classList.remove('is-flipped', 'is-matched');
+          card.disabled = false;
+          card.setAttribute('aria-pressed', 'false');
+          grid.appendChild(card);
+        });
+
+        if (movesEl) movesEl.textContent = 'Movs: 0';
+        if (statusEl) {
+          statusEl.textContent = 'Encuentra los 3 pares';
+          statusEl.classList.remove('is-win');
+        }
+        updateLabels();
+      };
+
+      cards.forEach((card) => {
+        card.addEventListener('click', () => {
+          if (isLocked || card === firstCard || card.classList.contains('is-matched')) return;
+
+          card.classList.add('is-flipped');
+          card.setAttribute('aria-pressed', 'true');
+          updateLabels();
+
+          if (!firstCard) {
+            firstCard = card;
+            return;
+          }
+
+          moves += 1;
+          if (movesEl) movesEl.textContent = `Movs: ${moves}`;
+
+          const isMatch = firstCard.dataset.pair === card.dataset.pair;
+          if (isMatch) {
+            firstCard.classList.add('is-matched');
+            card.classList.add('is-matched');
+            firstCard.disabled = true;
+            card.disabled = true;
+            matchedPairs += 1;
+            firstCard = null;
+            updateLabels();
+
+            if (matchedPairs === totalPairs) {
+              if (statusEl) {
+                statusEl.textContent = `¡Completado en ${moves} movimientos!`;
+                statusEl.classList.add('is-win');
+              }
+            } else if (statusEl) {
+              statusEl.textContent = `Par encontrado (${matchedPairs}/${totalPairs})`;
+            }
+          } else {
+            isLocked = true;
+            const prev = firstCard;
+            firstCard = null;
+            if (statusEl) statusEl.textContent = 'No coinciden, intenta otro par';
+
+            mismatchTimer = window.setTimeout(() => {
+              prev.classList.remove('is-flipped');
+              card.classList.remove('is-flipped');
+              prev.setAttribute('aria-pressed', 'false');
+              card.setAttribute('aria-pressed', 'false');
+              isLocked = false;
+              updateLabels();
+            }, 680);
+          }
+        });
+      });
+
+      resetBtn?.addEventListener('click', shuffleBoard);
+      shuffleBoard();
+    });
+  }
+
+  setupMiniPokemonBoards();
+  document.addEventListener('astro:after-swap', setupMiniPokemonBoards);
+</script>
